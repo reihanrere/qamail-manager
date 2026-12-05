@@ -81,7 +81,10 @@ services:
     # The ingest server (INGEST_PORT, default 8081) is reached only by cloudflared.
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      additional_contexts:
+        otp-extract: ./packages/otp-extract
     restart: unless-stopped
     environment:
       # Who may name the real client in X-Forwarded-For (the login rate limit is per client IP).

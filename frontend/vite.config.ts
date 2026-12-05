@@ -10,6 +10,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
+      // Workspace package; the Docker build copies it to the same relative path
+      'otp-extract': path.resolve(import.meta.dirname, '../packages/otp-extract/src/index.ts'),
     },
   },
 })

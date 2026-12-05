@@ -51,6 +51,10 @@ jobs:
         working-directory: backend
         run: go test -p 1 ./...
 
+      - name: otp-extract package typecheck, tests and build
+        working-directory: packages/otp-extract
+        run: npm ci && npm run typecheck && npm test && npm run build
+
       - name: Frontend install
         working-directory: frontend
         run: bun install --frozen-lockfile

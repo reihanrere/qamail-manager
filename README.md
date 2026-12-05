@@ -26,6 +26,17 @@ It supports two mail providers:
 - Offline queue in the Email Worker: mail sent while your server is down arrives later
 - Sample emails for manual QA in [`tools/test-emails`](tools/test-emails)
 
+## Only need the OTP parser?
+
+The code and link detection is published separately as
+[`otp-extract`](packages/otp-extract/README.md), a zero-dependency npm package for your own
+end-to-end tests (Playwright, Cypress) with any inbox (Mailpit, MailHog, Mail.tm, IMAP):
+
+```ts
+import { extractOTPFromMessage } from 'otp-extract'
+extractOTPFromMessage({ subject, text, html: [html] }) // { code: '482913', length: 6 }
+```
+
 ## Architecture
 
 ```
@@ -42,6 +53,7 @@ sender ──▶ Cloudflare Email Routing ──▶ Email Worker ──▶ tunne
 | [`frontend/`](frontend/README.md)                | React + Vite web app                                    |
 | [`cloudflare/email-worker/`](cloudflare/email-worker/README.md) | Cloudflare Email Worker that forwards own-domain mail to the backend |
 | [`tools/test-emails/`](tools/test-emails)        | Sample emails for manual testing                        |
+| [`packages/otp-extract/`](packages/otp-extract/README.md) | Standalone npm package: find OTP codes and verification links in emails |
 
 ## Prerequisites
 

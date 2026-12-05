@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extractOTP, extractOTPFromMessage, htmlToText } from './otp'
+import { extractOTP, extractOTPFromMessage, htmlToText } from '../src/index.ts'
 
 const lorem =
   "Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset took a 1914 Cicero translation"

@@ -7,6 +7,10 @@ WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
+# The otp-extract workspace package (compose passes it as an extra build context),
+# placed where vite.config.ts and tsconfig.app.json expect it: ../packages/otp-extract
+COPY --from=otp-extract src /packages/otp-extract/src
+
 COPY . .
 # Same-origin API: nginx forwards /api to the backend container
 ARG VITE_API_URL=/api

@@ -3,7 +3,7 @@ import { Check, Copy, ExternalLink, Link2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
-import type { VerificationLink } from '../utils/links'
+import type { VerificationLink } from 'otp-extract'
 
 /** Highlights detected verification / login / reset links with open and copy buttons. */
 export function VerificationLinkCard({

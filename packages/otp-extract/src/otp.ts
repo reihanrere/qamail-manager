@@ -1,4 +1,9 @@
-import type { OTPResult } from '@/types/message'
+/** A verification code found in an email. */
+export interface OTPResult {
+  /** The code with spaces and dashes removed, upper-cased */
+  code: string
+  length: number
+}
 
 // The API has no OTP field, so a code is only accepted when it sits next to a
 // keyword that signals it. Bare numbers (years, prices, phone fragments) are ignored.

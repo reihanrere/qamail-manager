@@ -16,7 +16,8 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "otp-extract": ["../packages/otp-extract/src/index.ts"]
     },
 
     /* Linting */

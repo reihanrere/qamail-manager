@@ -1,0 +1,49 @@
+{
+  "name": "otp-extract",
+  "version": "0.1.0",
+  "description": "Find one-time codes (OTP) and verification/login/reset links in email subjects, text and HTML. Zero dependencies.",
+  "keywords": [
+    "otp",
+    "one-time-password",
+    "verification-code",
+    "email",
+    "magic-link",
+    "e2e-testing",
+    "qa",
+    "parser"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reihanrere/qamail-manager.git",
+    "directory": "packages/otp-extract"
+  },
+  "homepage": "https://github.com/reihanrere/qamail-manager/tree/main/packages/otp-extract#readme",
+  "bugs": "https://github.com/reihanrere/qamail-manager/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.2",
+    "vitest": "^5.1.0"
+  }
+}

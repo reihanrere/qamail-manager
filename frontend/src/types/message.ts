@@ -47,10 +47,7 @@ export type MessageListResponse = PaginatedResponse<Message>
 export type MessageDetailResponse = ApiResponse<MessageDetail>
 
 /** A verification code detected in a message. */
-export interface OTPResult {
-  code: string
-  length: number
-}
+export type { OTPResult } from 'otp-extract'
 
 /** Body of `POST /api/accounts/:id/messages/send`. */
 export interface SendMessageRequest {

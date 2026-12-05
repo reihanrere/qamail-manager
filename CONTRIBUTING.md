@@ -30,6 +30,7 @@ cd qamail-manager
 ```bash
 cd backend && go build ./... && go vet ./... && go test -p 1 ./...
 cd frontend && bun install --frozen-lockfile && bun run lint && bun run build && bun run test
+cd packages/otp-extract && npm ci && npm run typecheck && npm test
 cd cloudflare/email-worker && npm ci && npm test
 ```
 

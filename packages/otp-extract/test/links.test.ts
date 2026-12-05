@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extractVerificationLinks } from './links'
+import { extractVerificationLinks } from '../src/index.ts'
 
 describe('extractVerificationLinks', () => {
   it('prefers the action button over help and unsubscribe links', () => {
