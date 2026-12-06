@@ -28,6 +28,11 @@ describe('extractOTPFromMessage', () => {
       },
       '908172',
     ],
+    [
+      'HTML with an encoded colon after the keyword',
+      { subject: 'Welcome', text: '', html: ['<p>Code&#58; 123456</p>'] },
+      '123456',
+    ],
   ])('finds the code: %s', (_, message, expected) => {
     expect(extractOTPFromMessage(message)?.code).toBe(expected)
   })
@@ -65,5 +70,26 @@ describe('htmlToText', () => {
 
   it('turns block boundaries into line breaks', () => {
     expect(htmlToText('<div>one</div><div>two</div>')).toMatch(/one\s*\n\s*two/)
+  })
+
+  it.each([
+    ['decimal numeric entity', 'Code&#58; 123456', 'Code: 123456'],
+    ['hexadecimal numeric entity', 'Code&#x3A; 123456', 'Code: 123456'],
+    ['uppercase hexadecimal prefix', 'Code&#X3A; 123456', 'Code: 123456'],
+    ['named less-than', '&lt;', '<'],
+    ['named greater-than', '&gt;', '>'],
+    ['named quotation mark', '&quot;', '"'],
+    ['numeric apostrophe', '&#39;', "'"],
+    ['named apostrophe', '&apos;', "'"],
+  ])('decodes %s', (_, html, expected) => {
+    expect(htmlToText(html)).toBe(expected)
+  })
+
+  it('decodes an escaped ampersand only once', () => {
+    expect(htmlToText('&amp;lt;')).toBe('&lt;')
+  })
+
+  it('keeps numeric entities with an invalid code point unchanged', () => {
+    expect(htmlToText('&#x110000;')).toBe('&#x110000;')
   })
 })
