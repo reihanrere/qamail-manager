@@ -31,15 +31,58 @@ export function extractOTP(text: string): OTPResult | null {
   return match ? toResult(match[1]) : null
 }
 
+const HTML_ENTITY = /&#(x[0-9a-f]+|\d+);|&(nbsp|lt|gt|quot|apos|amp);/gi
+
+/**
+ * Decodes numeric and common named HTML entities in plain text.
+ *
+ * Numeric entities may be decimal (`&#58;`) or hexadecimal (`&#x3A;`). The
+ * named entities covered here are `&nbsp;`, `&lt;`, `&gt;`, `&quot;`,
+ * `&apos;`, and `&amp;`. Every entity is decoded in a single pass, so an
+ * escaped ampersand such as `&amp;lt;` becomes the literal text `&lt;`
+ * instead of being decoded a second time into `<`. Numeric entities whose
+ * value is not a valid Unicode code point are kept unchanged rather than
+ * causing `String.fromCodePoint` to throw.
+ *
+ * @param text - The text that may contain HTML entities.
+ * @returns The text with every supported entity replaced by its character.
+ */
+function decodeHtmlEntities(text: string): string {
+  return text.replace(HTML_ENTITY, (entity, numeric: string | undefined, named: string | undefined) => {
+    if (numeric !== undefined) {
+      const code =
+        numeric[0].toLowerCase() === 'x'
+          ? Number.parseInt(numeric.slice(1), 16)
+          : Number.parseInt(numeric, 10)
+      return Number.isInteger(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : entity
+    }
+    switch (named?.toLowerCase()) {
+      case 'nbsp':
+        return ' '
+      case 'lt':
+        return '<'
+      case 'gt':
+        return '>'
+      case 'quot':
+        return '"'
+      case 'apos':
+        return "'"
+      case 'amp':
+        return '&'
+      default:
+        return entity
+    }
+  })
+}
+
 /** Crude HTML-to-text conversion for OTP scanning: drops style/script/head, keeps block breaks. */
 export function htmlToText(html: string): string {
-  return html
-    .replace(/<(style|script|head)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<br\s*\/?>|<\/(p|div|tr|li|h\d)>/gi, '\n')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/[ \t]+/g, ' ')
+  return decodeHtmlEntities(
+    html
+      .replace(/<(style|script|head)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<br\s*\/?>|<\/(p|div|tr|li|h\d)>/gi, '\n')
+      .replace(/<[^>]*>/g, ' '),
+  ).replace(/[ \t]+/g, ' ')
 }
 
 /** Looks for a verification code in the subject, then the text body, then each HTML part. */
